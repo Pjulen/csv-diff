@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two CSV files by a shared column, directly in your browser.">
+  <title>CSV Diff — Compare CSV files</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="CSV Diff home"><span class="brand-mark" aria-hidden="true">≠</span> CSV Diff</a>
+      <a class="source" href="https://github.com/Pjulen/csv-diff">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="main-title">
+      <h1 id="main-title">Compare CSV files<span>.</span></h1>
+      <p>Match rows by a shared column and see what was added, removed or changed. Files are processed in your browser.</p>
+    </section>
+    <section class="workspace" aria-label="Comparison settings">
+      <div class="files">
+        <div class="file">
+          <div class="file-icon" aria-hidden="true"></div>
+          <div class="file-info"><label for="before-file">Before</label><span id="before-name">Select a CSV file</span></div>
+          <div class="file-picker"><input type="file" id="before-file" accept=".csv,.tsv,text/csv,text/tab-separated-values" aria-label="Choose the before CSV file"><label for="before-file">Choose file</label></div>
+        </div>
+        <div class="file">
+          <div class="file-icon" aria-hidden="true"></div>
+          <div class="file-info"><label for="after-file">After</label><span id="after-name">Select a CSV file</span></div>
+          <div class="file-picker"><input type="file" id="after-file" accept=".csv,.tsv,text/csv,text/tab-separated-values" aria-label="Choose the after CSV file"><label for="after-file">Choose file</label></div>
+        </div>
+      </div>
+      <div class="settings">
+        <div class="key-field">
+          <label for="key">Match rows by</label>
+          <select id="key" aria-describedby="key-help" disabled></select>
+          <small id="key-help">Choose a shared column that uniquely identifies each row.</small>
+        </div>
+        <div class="actions">
+          <button type="button" class="button secondary" id="example">Load example</button>
+          <button type="button" class="button primary" id="compare" disabled>Compare files <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <p class="notice" id="file-error" role="alert" hidden></p>
+    </section>
+    <section id="results" class="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <h2 id="results-title">Comparison</h2>
+        <p id="results-summary" aria-live="polite"></p>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Filter results"></div>
+      <p id="missing" class="notice" hidden></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
+        <table>
+          <thead><tr><th scope="col" id="key-heading">Key</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination" hidden>
+        <span id="page-label" aria-live="polite"></span>
+        <button type="button" class="button secondary" id="previous">Previous</button>
+        <button type="button" class="button secondary" id="next">Next</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
